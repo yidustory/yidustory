@@ -1463,7 +1463,7 @@ const STORY = {
         { type: "msg", from: "你", text: "你還好嗎？", when: { choice1: "B" } },
       ],
       lines: [
-        bgm("night", { volume: 0.5 }),
+        bgm("bgm-hospital", { volume: 0.5 }), // 換到私訊，Z-2 調大聲的音樂先壓低一半（同一首，不會從頭放）
         { type: "narr", text: "我看著那句話很久。", when: { choice1: "B" } },
         { type: "narr", text: "這幾天，好像沒有人問過我這個問題。", when: { choice1: "B" } },
         // ↓ Claude 補寫（A 路線）
@@ -1499,6 +1499,7 @@ const STORY = {
         { type: "narr", text: "已讀。", when: { choice1: "A" } },
         { type: "narr", text: "你沒有回。", when: { choice1: "A" } },
         { type: "narr", text: "也好。我本來就不想讓別人擔心。", when: { choice1: "A" } },
+        stopBgm({ fade: 4000 }), // 音樂慢慢停下來：Z-5 外婆那一段沒有音樂，T-1 的 saving 也是從沒聲音開始淡入
       ],
       next: "Z-5",
     },
